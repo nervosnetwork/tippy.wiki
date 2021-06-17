@@ -1,0 +1,78 @@
+There're two steps to release a new Tippy version:
+
+1. [Publish a new release](#publish-a-new-release)
+2. [Update Homebrew formulas](#update-homebrew-formulas)
+
+## Publish a new release
+
+### Bump the version number
+
+First bump the main .NET project's version number. Edit [src/Tippy/Tippy.csproj](https://github.com/nervosnetwork/tippy/blob/develop/src/Tippy/Tippy.csproj) and update the `<Version />` value. Example:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    ...
+    <Version>0.3.2</Version>
+    ...
+  </PropertyGroup>
+  ...
+</Project>
+```
+
+Them bump the macOS build's version number. Edit [tools/osx/Info.plist](https://github.com/nervosnetwork/tippy/blob/develop/tools/osx/Info.plist) and update the values for `CFBundleVersion` and `CFBundleShortVersionString`. Example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  ...
+  <key>CFBundleVersion</key>
+  <string>0.3.2</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.3.2</string>
+  ...
+</dict>
+</plist>
+```
+
+### Create a release PR
+
+### Merge the release PR
+
+### Update release notes
+
+### Publish the release
+
+## Update Homebrew formulas
+
+We maintain a customized tap at [nervosnetwork/homebrew-tap](https://github.com/nervosnetwork/homebrew-tap). Since we provide both macOS and Linux brew installations we need to update them when a new Tippy version is released.
+
+### macOS Cask
+
+To update macOS Cask to add a new version, edit [Casks/tippy.rb](https://github.com/nervosnetwork/homebrew-tap/blob/master/Casks/tippy.rb) and change the `version` and `sha256` sections. Example:
+
+```ruby
+cask "tippy" do
+  version "0.3.2"
+  sha256 "8d9cb81a742ee4e32be99ed4261d7785313252713102b3c7498f9439ec653792"
+  # ...
+end
+```
+
+After the change is committed and pushed to the repo, users will be able to install the new version by using `brew upgrade tippy`.
+
+### Linux Formula
+
+To update Linux Formula to add a new version, edit [Formula/tippy-linux.rb](https://github.com/nervosnetwork/homebrew-tap/blob/master/Formula/tippy-linux.rb) and change the `version` and `sha256` sections. Example:
+
+```ruby
+class TippyLinux < Formula
+  version "0.3.2"
+  sha256 "651c3e1772881e3a9d08966e51a7e87f81eee23c461c4b68b38bda1f8b7d93bc"
+  # ...
+end
+```
+
+After the change is committed and pushed to the repo, users will be able to install the new version by using `brew upgrade tippy-linux`.
