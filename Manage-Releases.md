@@ -39,11 +39,31 @@ Them bump the macOS build's version number. Edit [tools/osx/Info.plist](https://
 
 ### Create a release PR
 
+To prepare a new release, create a release branch. The branch name format should follow `release/v[x.y.z]`. Replace `[x.y.z]` with the new version's number, example:
+
+`git checkout -b release/v0.3.2`
+
+Then make necessary changes (bumping version numbers like described above, etc.), commit and push. Send a pull request and set base to [main](https://github.com/nervosnetwork/tippy/tree/main) branch.
+
 ### Merge the release PR
+
+After reviewing the pull request, merge it into `main` branch. Once merged, the GitHub Actions [publish](https://github.com/nervosnetwork/tippy/actions/workflows/publish.yml) workflow will build and sign binaries for the three platforms. This could take a while.
+
+Meanwhile, a draft release will be created automatically.
 
 ### Update release notes
 
+After the workflow finishes, edit the new draft release and update the release notes.
+
+* Add changelog to the release notes.
+* Update the `TODO` `sha256` checksum placeholders. Open these text files from release assets and copy `sha256` checksums:
+  * `tippy-win-x64-sha256.txt`
+  * `tippy-osx-x64-sha256.txt`
+  * `tippy-linux-x64-sha256.txt`
+
 ### Publish the release
+
+Change the `target` branch to `main`, then publish the release. The users will be able to see the new version and download binaries from GitHub.
 
 ## Update Homebrew formulas
 
