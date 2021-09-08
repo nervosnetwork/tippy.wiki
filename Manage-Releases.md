@@ -37,19 +37,13 @@ Them bump the macOS build's version number. Edit [tools/osx/Info.plist](https://
 </plist>
 ```
 
-### Create a release PR
+### Tag the release
 
-To prepare a new release, create a release branch. The branch name format should follow `release/v[x.y.z]`. Replace `[x.y.z]` with the new version's number, example:
+To create a release, create a new git tag on the specific commit(including the version changes above):
 
-`git checkout -b release/v0.3.2`
+`git tag v0.x.y`
 
-Then make necessary changes (bumping version numbers like described above, etc.), commit and push. Send a pull request and set base to [main](https://github.com/nervosnetwork/tippy/tree/main) branch.
-
-### Merge the release PR
-
-After reviewing the pull request, merge it into `main` branch. Once merged, the GitHub Actions [publish](https://github.com/nervosnetwork/tippy/actions/workflows/publish.yml) workflow will build and sign binaries for the three platforms. This could take a while.
-
-Meanwhile, a draft release will be created automatically.
+Meanwhile, a draft release will be created automatically, build and upload Tippy binaries for each version.
 
 ### Update release notes
 
